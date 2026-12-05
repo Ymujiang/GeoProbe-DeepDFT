@@ -23,13 +23,14 @@ GeoProbe-DeepDFT resolves the first-hop directional blindness and single-basis r
 | **NMC vs `ChargE3Net` ($l_{\max}=2$, 5k, s42)** | $1.0302\%$ (`ChargE3Net`: $1.4283\%$) | $1.0049\%$ | **$0.6825\%$** | **-33.8%** (**-52.2%** vs `ChargE3Net`) |
 | **NMC Full-500 Holdout (5k, seed 42)** | $0.9951\%$ ($\text{SD } 0.2206\%$) | $0.9719\%$ ($\text{SD } 0.2122\%$) | **$0.6571\%$** ($\text{SD } 0.1527\%$) | **-34.0%** (**500/500 wins**, $p = 1.26 \times 10^{-83}$) |
 | **NMC Extended 15k Steps (100 test)** | $0.5139\%$ | — | **$0.3524\%$** | **-31.4%** |
+| **NMC Full-Convergence 600k (Full-500, strict FP32)** | $0.0639 \pm 0.0206\%$ (Official 4.965M: $0.0610\%$) | $0.0625 \pm 0.0201\%$ (clip=10) | **$0.0597 \pm 0.0182\%$** (`< 0.06%`) | **-6.5%** / **-4.4%** / **-2.0%** vs Official (**392/500 wins**, **8.3x fewer steps**) |
 | **NMC Converged 100k Steps (100 test)** | $0.1296 \pm 0.0426\%$ | $0.1187 \pm 0.0413\%$ | **$0.1084 \pm 0.0385\%$** | **-16.4%** / **-8.7%** vs `h=144` (**100/100 wins vs both**) |
 | **5-Fold Stoichiometry OOD CV (NMC)** | $1.4961 \pm 0.6718\%$ | — | **$0.7502 \pm 0.1909\%$** | **-49.9%** (**5/5 folds**, peak **-76.6%**) |
 | **EC Liquid (5k steps, 50 test, `pbc=True`)** | $2.0972\%$ | $1.9760\%$ | **$1.1881\%$** | **-43.3%** (RMSE **-50.6%**) |
 | **QM9 Gas (15k steps, 50 test, `pbc=False`)** | $2.8159\%$ (`0.916 D`) | $2.6820\%$ (`0.637 D`) | **$2.5782\%$** (`0.693 D`) | **-8.4%** ($|\Delta N_e|$ **-34.0%**, dipole **-24.4%**) |
-| **NMC Bader Charge MAE (5k / 100k, 25 cells)** | $15.17$ / $1.68\text{ m}e$ (`E3`: $28.55\text{ m}e$) | — | **$10.50$ / $1.54\text{ m}e$** | **-30.8%** / **-8.0%** (**-63.2%** vs `ChargE3Net`) |
+| **NMC Bader Charge MAE (5k / 100k / 600k, 25 cells)** | $15.17$ / $1.68$ / $0.935\text{ m}e$ (Official: $0.912\text{ m}e$) | — / $1.63$ / $0.877\text{ m}e$ | **$10.50$ / $1.54$ / $0.915\text{ m}e$** | **-30.8%** (5k) / **-8.0%** (100k) / **< 1 m$e$** (600k) |
 | **EC Bader Charge MAE / Hartree $V_H$ (5k)** | $78.47\text{ m}e$ / $311.7\text{ mV}$ | — | **$52.87\text{ m}e$ / $194.8\text{ mV}$** | **-32.6%** / **-37.5%** ($E_H[\Delta\rho]$ **-65.8%**) |
-| **NMC Autograd $\nabla\hat{\rho}$ $L_2$ / Cos (5k)** | $0.1362$ / $0.9034$ | — | **$0.0843$ / $0.9556$** | **-38.1%** MAE (100k cos: **0.9983** vs 0.9974) |
+| **NMC Autograd $\nabla\hat{\rho}$ Cos Sim (5k / 100k / 600k)** | $0.9034$ / $0.99745$ / $0.99903$ (Official: $0.99913$) | — / $0.99798$ / $0.99923$ | **$0.9556$ / $0.99826$ / $0.99925$** | **Best of all 4 converged models** |
 
 ## Hardware Profiling on NVIDIA RTX 5080 (Fair Chunked Comparison + `ChargE3Net`)
 
